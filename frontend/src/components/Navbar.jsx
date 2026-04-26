@@ -19,10 +19,10 @@ export default function Navbar({ onTrain, training }) {
   }, []);
 
   const statusConfig = {
-    checking: { color: 'bg-gray-400', text: 'Checking...', pulse: true },
-    ready: { color: 'bg-emerald-400', text: 'Model Ready', pulse: false },
-    no_model: { color: 'bg-amber-400', text: 'No Model', pulse: true },
-    offline: { color: 'bg-red-400', text: 'API Offline', pulse: true },
+    checking: { color: 'bg-text-muted', text: 'Checking...', pulse: true },
+    ready: { color: 'bg-risk-low', text: 'Model Ready', pulse: false },
+    no_model: { color: 'bg-risk-medium', text: 'No Model', pulse: true },
+    offline: { color: 'bg-risk-high', text: 'API Offline', pulse: true },
   };
 
   const status = statusConfig[apiStatus];
@@ -32,28 +32,28 @@ export default function Navbar({ onTrain, training }) {
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         {/* Logo & Title */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-purple to-accent-blue flex items-center justify-center text-xl">
+          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-xl">
             🧠
           </div>
           <div>
-            <h1 className="text-lg font-bold text-white leading-tight">Burnout Predictor</h1>
-            <p className="text-xs text-gray-400">Early Intervention System</p>
+            <h1 className="text-lg font-bold text-text leading-tight">Burnout Predictor</h1>
+            <p className="text-xs text-text-muted">Early Intervention System</p>
           </div>
         </div>
 
         {/* Actions */}
         <div className="flex items-center gap-4">
           {/* Status indicator */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-dark-800/60 border border-white/10">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-200 border border-border">
             <div className={`w-2 h-2 rounded-full ${status.color} ${status.pulse ? 'animate-pulse' : ''}`} />
-            <span className="text-xs text-gray-400">{status.text}</span>
+            <span className="text-xs text-text-muted">{status.text}</span>
           </div>
 
           {/* Train button */}
           <button
             onClick={onTrain}
             disabled={training || apiStatus === 'offline'}
-            className="px-4 py-2 rounded-xl text-sm font-medium border border-white/10 bg-dark-700/40 text-gray-300 hover:bg-dark-600/40 hover:border-accent-purple/30 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            className="px-4 py-2 rounded-xl text-sm font-medium border border-border bg-surface-200 text-text-secondary hover:bg-surface-300 hover:border-primary/30 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
           >
             {training ? (
               <>

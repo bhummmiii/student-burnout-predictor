@@ -33,23 +33,23 @@ export default function App() {
       {trainResult && (
         <div className={`mx-4 sm:mx-6 mt-4 max-w-7xl lg:mx-auto p-4 rounded-xl animate-slide-up ${
           trainResult.status === 'success'
-            ? 'bg-emerald-500/10 border border-emerald-500/20'
-            : 'bg-red-500/10 border border-red-500/20'
+            ? 'bg-risk-low/10 border border-risk-low/20'
+            : 'bg-risk-high/10 border border-risk-high/20'
         }`}>
           <div className="flex items-start justify-between">
             <div>
               <p className={`text-sm font-semibold ${
-                trainResult.status === 'success' ? 'text-emerald-400' : 'text-red-400'
+                trainResult.status === 'success' ? 'text-risk-low' : 'text-risk-high'
               }`}>
                 {trainResult.status === 'success' ? '✅ Training Complete' : '❌ Training Failed'}
               </p>
-              <p className="text-xs text-gray-400 mt-1">{trainResult.message}</p>
+              <p className="text-xs text-text-muted mt-1">{trainResult.message}</p>
               {trainResult.comparison && (
                 <div className="flex gap-4 mt-2">
                   {Object.entries(trainResult.comparison).map(([name, metrics]) => (
                     <div key={name} className="text-xs">
-                      <span className="text-gray-500">{name}:</span>{' '}
-                      <span className={`font-medium ${name === trainResult.best_model ? 'text-emerald-400' : 'text-gray-400'}`}>
+                      <span className="text-text-muted">{name}:</span>{' '}
+                      <span className={`font-medium ${name === trainResult.best_model ? 'text-risk-low' : 'text-text-secondary'}`}>
                         F1={metrics.f1_score} {name === trainResult.best_model ? '👑' : ''}
                       </span>
                     </div>
@@ -59,7 +59,7 @@ export default function App() {
             </div>
             <button
               onClick={() => setTrainResult(null)}
-              className="text-gray-500 hover:text-gray-300 text-lg"
+              className="text-text-muted hover:text-text-secondary text-lg"
             >
               ✕
             </button>
@@ -70,7 +70,7 @@ export default function App() {
       <Dashboard />
 
       {/* Footer */}
-      <footer className="text-center py-6 text-xs text-gray-600 border-t border-white/5 mt-12">
+      <footer className="text-center py-6 text-xs text-text-muted border-t border-border mt-12">
         <p>Student Burnout Prediction & Early Intervention System • Built with FastAPI + React + XGBoost + SHAP</p>
       </footer>
     </div>

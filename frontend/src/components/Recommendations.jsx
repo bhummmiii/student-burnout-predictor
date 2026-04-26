@@ -1,7 +1,7 @@
 export default function Recommendations({ suggestions, riskLevel }) {
   if (!suggestions || suggestions.length === 0) return null;
 
-  const borderColor = riskLevel === 'HIGH' ? 'border-red-500/20' : riskLevel === 'MEDIUM' ? 'border-amber-500/20' : 'border-emerald-500/20';
+  const borderColor = riskLevel === 'HIGH' ? 'border-risk-high/20' : riskLevel === 'MEDIUM' ? 'border-risk-medium/20' : 'border-risk-low/20';
 
   return (
     <div className="glass-card p-6 animate-slide-up">
@@ -10,7 +10,7 @@ export default function Recommendations({ suggestions, riskLevel }) {
         {suggestions.map((suggestion, i) => (
           <div
             key={i}
-            className={`flex items-start gap-3 p-3 rounded-xl bg-dark-800/40 border ${borderColor} transition-all duration-300 hover:bg-dark-700/40`}
+            className={`flex items-start gap-3 p-3 rounded-xl bg-surface-200/60 border ${borderColor} transition-all duration-300 hover:bg-surface-300/50`}
           >
             <span className="text-lg flex-shrink-0 mt-0.5">
               {suggestion.charAt(0) === '🛏' || suggestion.charAt(0) === '📵' || suggestion.charAt(0) === '🧘' ||
@@ -23,14 +23,14 @@ export default function Recommendations({ suggestions, riskLevel }) {
                suggestion.charAt(0) === '🗂' || suggestion.charAt(0) === '🏫' || suggestion.charAt(0) === '💡'
                 ? '' : '💡'}
             </span>
-            <p className="text-sm text-gray-300 leading-relaxed">{suggestion}</p>
+            <p className="text-sm text-text-secondary leading-relaxed">{suggestion}</p>
           </div>
         ))}
       </div>
 
       {riskLevel === 'HIGH' && (
-        <div className="mt-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20">
-          <p className="text-xs text-red-300">
+        <div className="mt-4 p-3 rounded-xl bg-risk-high/10 border border-risk-high/20">
+          <p className="text-xs text-risk-high">
             ⚠️ <strong>High risk detected.</strong> Consider reaching out to a counselor or mental health professional for additional support.
           </p>
         </div>

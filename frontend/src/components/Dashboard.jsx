@@ -43,8 +43,8 @@ export default function Dashboard() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       {/* Error Banner */}
       {error && (
-        <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 animate-fade-in">
-          <p className="text-sm text-red-300">
+        <div className="mb-6 p-4 rounded-xl bg-risk-high/10 border border-risk-high/20 animate-fade-in">
+          <p className="text-sm text-risk-high">
             ❌ <strong>Error:</strong> {error}
           </p>
         </div>
@@ -80,7 +80,7 @@ export default function Dashboard() {
               {result.sentiment && <SentimentDisplay sentiment={result.sentiment} />}
               {result.anomaly && (
                 <div className={`glass-card p-5 animate-slide-up ${
-                  result.anomaly.is_anomaly ? 'border-amber-500/30' : ''
+                  result.anomaly.is_anomaly ? 'border-risk-medium/30' : ''
                 }`}>
                   <h3 className="text-lg font-bold mb-3 gradient-text">Anomaly Detection</h3>
                   <div className="flex items-center gap-3 mb-3">
@@ -89,23 +89,23 @@ export default function Dashboard() {
                     </span>
                     <div>
                       <p className={`text-sm font-semibold ${
-                        result.anomaly.is_anomaly ? 'text-amber-400' : 'text-emerald-400'
+                        result.anomaly.is_anomaly ? 'text-risk-medium' : 'text-risk-low'
                       }`}>
                         {result.anomaly.is_anomaly ? 'Anomaly Detected' : 'Normal Pattern'}
                       </p>
-                      <p className="text-xs text-gray-400 mt-1">{result.anomaly.message}</p>
+                      <p className="text-xs text-text-muted mt-1">{result.anomaly.message}</p>
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-dark-800/40">
+                  <div className="p-3 rounded-xl bg-surface-200">
                     <div className="flex justify-between text-xs">
-                      <span className="text-gray-500">Anomaly Score</span>
-                      <span className="text-gray-300 font-mono">{result.anomaly.anomaly_score.toFixed(4)}</span>
+                      <span className="text-text-muted">Anomaly Score</span>
+                      <span className="text-text-secondary font-mono">{result.anomaly.anomaly_score.toFixed(4)}</span>
                     </div>
                     <div className="flex justify-between text-xs mt-2">
-                      <span className="text-gray-500">Severity</span>
+                      <span className="text-text-muted">Severity</span>
                       <span className={`font-medium ${
-                        result.anomaly.severity === 'high' ? 'text-red-400' :
-                        result.anomaly.severity === 'moderate' ? 'text-amber-400' : 'text-emerald-400'
+                        result.anomaly.severity === 'high' ? 'text-risk-high' :
+                        result.anomaly.severity === 'moderate' ? 'text-risk-medium' : 'text-risk-low'
                       }`}>
                         {result.anomaly.severity.toUpperCase()}
                       </span>
@@ -143,13 +143,13 @@ export default function Dashboard() {
           {!result && !loading && (
             <div className="glass-card p-12 text-center animate-fade-in">
               <div className="text-6xl mb-4">🧠</div>
-              <h3 className="text-xl font-bold text-gray-300 mb-2">Ready to Analyze</h3>
-              <p className="text-gray-500 text-sm max-w-md mx-auto">
+              <h3 className="text-xl font-bold text-text mb-2">Ready to Analyze</h3>
+              <p className="text-text-muted text-sm max-w-md mx-auto">
                 Adjust the sliders to match your daily habits and click
-                <strong className="text-accent-purple"> Predict Burnout Risk</strong> to get
+                <strong className="text-primary"> Predict Burnout Risk</strong> to get
                 personalized insights and recommendations.
               </p>
-              <div className="mt-6 flex justify-center gap-8 text-xs text-gray-600">
+              <div className="mt-6 flex justify-center gap-8 text-xs text-text-muted">
                 <span>📊 ML-Powered</span>
                 <span>🔍 Explainable AI</span>
                 <span>💡 Personalized Tips</span>
@@ -163,9 +163,9 @@ export default function Dashboard() {
       {result && result.key_factors && (
         <div className="mt-6 glass-card p-4 animate-slide-up">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-sm font-semibold text-gray-400">🔑 Key Factors:</span>
+            <span className="text-sm font-semibold text-text-secondary">🔑 Key Factors:</span>
             {result.key_factors.map((factor, i) => (
-              <span key={i} className="px-3 py-1 rounded-full bg-accent-purple/10 border border-accent-purple/20 text-xs text-accent-purple font-medium">
+              <span key={i} className="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-xs text-primary font-medium">
                 {factor.replace(/_/g, ' ')}
               </span>
             ))}

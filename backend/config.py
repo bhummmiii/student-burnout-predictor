@@ -27,7 +27,7 @@ DB_NAME = os.getenv("DB_NAME", "burnout_predictor")
 # ── CORS ─────────────────────────────────────────────────────────
 CORS_ORIGINS = os.getenv(
     "CORS_ORIGINS",
-    "http://localhost:5173,http://localhost:3000"
+    "http://localhost:5173,http://localhost:5174,http://localhost:3000,http://127.0.0.1:5173,http://127.0.0.1:5174,http://[::1]:5173,http://[::1]:5174"
 ).split(",")
 
 # ── Model Training ──────────────────────────────────────────────

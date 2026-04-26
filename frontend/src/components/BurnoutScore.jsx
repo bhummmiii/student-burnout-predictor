@@ -30,9 +30,9 @@ export default function BurnoutScore({ score, riskLevel, engineeredFeatures }) {
   const offset = circumference - progress;
 
   const riskColors = {
-    LOW: { stroke: '#10b981', bg: 'from-emerald-500/20 to-emerald-600/5', glow: 'risk-glow-low', text: 'text-emerald-400' },
-    MEDIUM: { stroke: '#f59e0b', bg: 'from-amber-500/20 to-amber-600/5', glow: 'risk-glow-medium', text: 'text-amber-400' },
-    HIGH: { stroke: '#ef4444', bg: 'from-red-500/20 to-red-600/5', glow: 'risk-glow-high', text: 'text-red-400' },
+    LOW: { stroke: '#6B9E7D', bg: 'from-risk-low/15 to-risk-low/5', glow: 'risk-glow-low', text: 'text-risk-low' },
+    MEDIUM: { stroke: '#C4956A', bg: 'from-risk-medium/15 to-risk-medium/5', glow: 'risk-glow-medium', text: 'text-risk-medium' },
+    HIGH: { stroke: '#BF7070', bg: 'from-risk-high/15 to-risk-high/5', glow: 'risk-glow-high', text: 'text-risk-high' },
   };
 
   const colors = riskColors[riskLevel] || riskColors.MEDIUM;
@@ -48,7 +48,7 @@ export default function BurnoutScore({ score, riskLevel, engineeredFeatures }) {
             {/* Background circle */}
             <circle
               cx="110" cy="110" r={radius}
-              fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="12"
+              fill="none" stroke="rgba(0,0,0,0.06)" strokeWidth="12"
             />
             {/* Progress circle */}
             <circle
@@ -67,7 +67,7 @@ export default function BurnoutScore({ score, riskLevel, engineeredFeatures }) {
             <span className={`text-5xl font-extrabold ${colors.text}`}>
               {animatedScore}
             </span>
-            <span className="text-sm text-gray-400 mt-1">/100</span>
+            <span className="text-sm text-text-muted mt-1">/100</span>
           </div>
         </div>
       </div>
@@ -75,9 +75,9 @@ export default function BurnoutScore({ score, riskLevel, engineeredFeatures }) {
       {/* Risk Badge */}
       <div className="text-center mb-5">
         <span className={`inline-block px-4 py-1.5 rounded-full text-sm font-bold ${
-          riskLevel === 'LOW' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
-          riskLevel === 'MEDIUM' ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30' :
-          'bg-red-500/20 text-red-400 border border-red-500/30'
+          riskLevel === 'LOW' ? 'bg-risk-low/15 text-risk-low border border-risk-low/25' :
+          riskLevel === 'MEDIUM' ? 'bg-risk-medium/15 text-risk-medium border border-risk-medium/25' :
+          'bg-risk-high/15 text-risk-high border border-risk-high/25'
         }`}>
           {riskLevel === 'LOW' ? '✅' : riskLevel === 'MEDIUM' ? '⚡' : '🔴'} {riskLevel} RISK
         </span>
@@ -85,20 +85,20 @@ export default function BurnoutScore({ score, riskLevel, engineeredFeatures }) {
 
       {/* Engineered Features */}
       {engineeredFeatures && (
-        <div className="space-y-3 border-t border-white/10 pt-4">
-          <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Computed Indicators</h3>
+        <div className="space-y-3 border-t border-border pt-4">
+          <h3 className="text-xs font-semibold text-text-muted uppercase tracking-wider">Computed Indicators</h3>
           {[
-            { label: 'Burnout Index', value: engineeredFeatures.burnout_index, max: 10, color: '#ef4444' },
-            { label: 'Sleep Stability', value: engineeredFeatures.sleep_stability, max: 1, color: '#6366f1' },
-            { label: 'Workload Pressure', value: Math.min(engineeredFeatures.workload_pressure, 20), max: 20, color: '#f59e0b' },
-            { label: 'Engagement Score', value: engineeredFeatures.engagement_score, max: 10, color: '#10b981' },
+            { label: 'Burnout Index', value: engineeredFeatures.burnout_index, max: 10, color: '#BF7070' },
+            { label: 'Sleep Stability', value: engineeredFeatures.sleep_stability, max: 1, color: '#4A6E84' },
+            { label: 'Workload Pressure', value: Math.min(engineeredFeatures.workload_pressure, 20), max: 20, color: '#C4956A' },
+            { label: 'Engagement Score', value: engineeredFeatures.engagement_score, max: 10, color: '#6B9E7D' },
           ].map(item => (
             <div key={item.label}>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-gray-400">{item.label}</span>
-                <span className="text-gray-300 font-medium">{item.value.toFixed(2)}</span>
+                <span className="text-text-muted">{item.label}</span>
+                <span className="text-text-secondary font-medium">{item.value.toFixed(2)}</span>
               </div>
-              <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div className="h-1.5 bg-surface-200 rounded-full overflow-hidden">
                 <div
                   className="h-full rounded-full transition-all duration-1000"
                   style={{

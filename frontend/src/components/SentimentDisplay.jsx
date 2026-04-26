@@ -2,9 +2,9 @@ export default function SentimentDisplay({ sentiment }) {
   if (!sentiment) return null;
 
   const moodColors = {
-    positive: { bg: 'bg-emerald-500/10', border: 'border-emerald-500/20', text: 'text-emerald-400' },
-    negative: { bg: 'bg-red-500/10', border: 'border-red-500/20', text: 'text-red-400' },
-    neutral: { bg: 'bg-gray-500/10', border: 'border-gray-500/20', text: 'text-gray-400' },
+    positive: { bg: 'bg-risk-low/10', border: 'border-risk-low/20', text: 'text-risk-low' },
+    negative: { bg: 'bg-risk-high/10', border: 'border-risk-high/20', text: 'text-risk-high' },
+    neutral: { bg: 'bg-surface-300/40', border: 'border-border', text: 'text-text-secondary' },
   };
 
   const colors = moodColors[sentiment.mood] || moodColors.neutral;
@@ -17,30 +17,30 @@ export default function SentimentDisplay({ sentiment }) {
         <span className="text-4xl">{sentiment.mood_emoji}</span>
         <div>
           <p className={`text-lg font-semibold capitalize ${colors.text}`}>{sentiment.mood}</p>
-          <p className="text-xs text-gray-400">{sentiment.summary}</p>
+          <p className="text-xs text-text-muted">{sentiment.summary}</p>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <div className="p-3 rounded-xl bg-dark-800/40">
-          <p className="text-xs text-gray-500 mb-1">Polarity</p>
-          <p className="text-sm font-semibold text-gray-200">{sentiment.polarity.toFixed(3)}</p>
-          <div className="h-1 mt-2 bg-white/5 rounded-full overflow-hidden">
+        <div className="p-3 rounded-xl bg-surface-200">
+          <p className="text-xs text-text-muted mb-1">Polarity</p>
+          <p className="text-sm font-semibold text-text">{sentiment.polarity.toFixed(3)}</p>
+          <div className="h-1 mt-2 bg-surface-300 rounded-full overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-500"
               style={{
                 width: `${(sentiment.polarity + 1) / 2 * 100}%`,
-                backgroundColor: sentiment.polarity > 0 ? '#10b981' : '#ef4444',
+                backgroundColor: sentiment.polarity > 0 ? '#6B9E7D' : '#BF7070',
               }}
             />
           </div>
         </div>
-        <div className="p-3 rounded-xl bg-dark-800/40">
-          <p className="text-xs text-gray-500 mb-1">Subjectivity</p>
-          <p className="text-sm font-semibold text-gray-200">{sentiment.subjectivity.toFixed(3)}</p>
-          <div className="h-1 mt-2 bg-white/5 rounded-full overflow-hidden">
+        <div className="p-3 rounded-xl bg-surface-200">
+          <p className="text-xs text-text-muted mb-1">Subjectivity</p>
+          <p className="text-sm font-semibold text-text">{sentiment.subjectivity.toFixed(3)}</p>
+          <div className="h-1 mt-2 bg-surface-300 rounded-full overflow-hidden">
             <div
-              className="h-full rounded-full bg-accent-purple transition-all duration-500"
+              className="h-full rounded-full bg-primary transition-all duration-500"
               style={{ width: `${sentiment.subjectivity * 100}%` }}
             />
           </div>

@@ -4,10 +4,10 @@ import Plotly from 'plotly.js/dist/plotly.min.js';
 const LAYOUT_BASE = {
   paper_bgcolor: 'rgba(0,0,0,0)',
   plot_bgcolor: 'rgba(0,0,0,0)',
-  font: { color: '#94a3b8', family: 'Inter, sans-serif', size: 12 },
+  font: { color: '#5A5A5A', family: 'Inter, sans-serif', size: 12 },
   margin: { t: 40, r: 20, b: 40, l: 50 },
-  xaxis: { gridcolor: 'rgba(255,255,255,0.05)', zerolinecolor: 'rgba(255,255,255,0.1)' },
-  yaxis: { gridcolor: 'rgba(255,255,255,0.05)', zerolinecolor: 'rgba(255,255,255,0.1)' },
+  xaxis: { gridcolor: 'rgba(0,0,0,0.06)', zerolinecolor: 'rgba(0,0,0,0.1)' },
+  yaxis: { gridcolor: 'rgba(0,0,0,0.06)', zerolinecolor: 'rgba(0,0,0,0.1)' },
 };
 
 const CONFIG = { displayModeBar: false, responsive: true };
@@ -38,8 +38,8 @@ export function FeatureImportanceChart({ data }) {
           y: sorted.map(d => d.feature.replace(/_/g, ' ')),
           marker: {
             color: sorted.map((_, i) => {
-              const colors = ['#6366f1', '#8b5cf6', '#a78bfa', '#c4b5fd', '#818cf8',
-                '#6366f1', '#8b5cf6', '#a78bfa', '#c4b5fd', '#818cf8', '#6366f1', '#8b5cf6', '#a78bfa'];
+              const colors = ['#4A6E84', '#6D8EA0', '#8FA87B', '#A3B18A', '#C4956A',
+                '#7BA3B5', '#5B8F7B', '#B5C4A8', '#D4A574', '#95AFBD', '#4A6E84', '#6D8EA0', '#8FA87B'];
               return colors[i % colors.length];
             }),
             line: { width: 0 },
@@ -64,7 +64,7 @@ export function FeatureImportanceChart({ data }) {
 export function BurnoutTrendChart({ weeklyScores, weekLabels, trend }) {
   const ref = useRef(null);
 
-  const lineColor = trend === 'increasing' ? '#ef4444' : trend === 'decreasing' ? '#10b981' : '#f59e0b';
+  const lineColor = trend === 'increasing' ? '#BF7070' : trend === 'decreasing' ? '#6B9E7D' : '#C4956A';
 
   usePlotly(
     ref,
@@ -75,7 +75,7 @@ export function BurnoutTrendChart({ weeklyScores, weekLabels, trend }) {
           x: weekLabels,
           y: weeklyScores,
           line: { color: lineColor, width: 3, shape: 'spline' },
-          marker: { size: 8, color: lineColor, line: { color: 'rgba(255,255,255,0.2)', width: 2 } },
+          marker: { size: 8, color: lineColor, line: { color: 'rgba(255,255,255,0.6)', width: 2 } },
           fill: 'tozeroy',
           fillcolor: `${lineColor}15`,
           hovertemplate: '<b>%{x}</b><br>Score: %{y:.1f}<extra></extra>',
@@ -85,8 +85,8 @@ export function BurnoutTrendChart({ weeklyScores, weekLabels, trend }) {
       height: 280,
       yaxis: { ...LAYOUT_BASE.yaxis, title: 'Burnout Score', range: [0, 100] },
       shapes: weekLabels ? [
-        { type: 'line', x0: weekLabels[0], x1: weekLabels[weekLabels.length - 1], y0: 70, y1: 70, line: { color: 'rgba(239,68,68,0.3)', width: 1, dash: 'dash' } },
-        { type: 'line', x0: weekLabels[0], x1: weekLabels[weekLabels.length - 1], y0: 40, y1: 40, line: { color: 'rgba(245,158,11,0.3)', width: 1, dash: 'dash' } },
+        { type: 'line', x0: weekLabels[0], x1: weekLabels[weekLabels.length - 1], y0: 70, y1: 70, line: { color: 'rgba(191,112,112,0.3)', width: 1, dash: 'dash' } },
+        { type: 'line', x0: weekLabels[0], x1: weekLabels[weekLabels.length - 1], y0: 40, y1: 40, line: { color: 'rgba(196,149,106,0.3)', width: 1, dash: 'dash' } },
       ] : [],
     },
   );
@@ -96,10 +96,10 @@ export function BurnoutTrendChart({ weeklyScores, weekLabels, trend }) {
   return (
     <div className="glass-card p-5 animate-slide-up">
       <h3 className="text-lg font-bold mb-1 gradient-text">Burnout Trend</h3>
-      <p className="text-xs text-gray-500 mb-3">
+      <p className="text-xs text-text-muted mb-3">
         Simulated weekly projection &bull; Trend:{' '}
         <span className={
-          trend === 'increasing' ? 'text-red-400' : trend === 'decreasing' ? 'text-emerald-400' : 'text-amber-400'
+          trend === 'increasing' ? 'text-risk-high' : trend === 'decreasing' ? 'text-risk-low' : 'text-risk-medium'
         }>{trend}</span>
       </p>
       <div ref={ref} className="w-full" />
@@ -129,10 +129,10 @@ export function StressVsSleepChart({ stressLevel, sleepHours, burnoutScore }) {
             marker: {
               size: burnoutArr.map(b => Math.max(6, b / 5)),
               color: burnoutArr,
-              colorscale: [[0, '#10b981'], [0.5, '#f59e0b'], [1, '#ef4444']],
+              colorscale: [[0, '#6B9E7D'], [0.5, '#C4956A'], [1, '#BF7070']],
               showscale: true,
               colorbar: { title: { text: 'Burnout', font: { size: 10 } }, tickfont: { size: 9 } },
-              line: { width: 1, color: 'rgba(255,255,255,0.1)' },
+              line: { width: 1, color: 'rgba(0,0,0,0.08)' },
             },
             hovertemplate: 'Stress: %{x}<br>Sleep: %{y}h<extra></extra>',
             name: 'Students',
@@ -142,7 +142,7 @@ export function StressVsSleepChart({ stressLevel, sleepHours, burnoutScore }) {
             mode: 'markers',
             x: [stressLevel],
             y: [sleepHours],
-            marker: { size: 16, color: '#8b5cf6', symbol: 'diamond', line: { width: 2, color: '#fff' } },
+            marker: { size: 16, color: '#4A6E84', symbol: 'diamond', line: { width: 2, color: '#fff' } },
             name: 'You',
             hovertemplate: '<b>Your Position</b><br>Stress: %{x}<br>Sleep: %{y}h<extra></extra>',
           },

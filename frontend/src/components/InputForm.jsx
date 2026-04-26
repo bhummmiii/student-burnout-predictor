@@ -37,11 +37,11 @@ export default function InputForm({ onSubmit, loading }) {
         {FIELDS.map(field => (
           <div key={field.key} className="group">
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-sm font-medium text-gray-300 flex items-center gap-2">
+              <label className="text-sm font-medium text-text-secondary flex items-center gap-2">
                 <span>{field.icon}</span>
                 {field.label}
               </label>
-              <span className="text-sm font-semibold text-accent-purple">
+              <span className="text-sm font-semibold text-primary">
                 {values[field.key]}{field.unit}
               </span>
             </div>
@@ -54,7 +54,7 @@ export default function InputForm({ onSubmit, loading }) {
               onChange={(e) => handleChange(field.key, e.target.value)}
               className="w-full"
             />
-            <div className="flex justify-between text-xs text-gray-500 mt-0.5">
+            <div className="flex justify-between text-xs text-text-muted mt-0.5">
               <span>{field.min}</span>
               <span>{field.max}</span>
             </div>
@@ -64,7 +64,7 @@ export default function InputForm({ onSubmit, loading }) {
 
       {/* Mood text input */}
       <div className="mt-6">
-        <label className="text-sm font-medium text-gray-300 flex items-center gap-2 mb-2">
+        <label className="text-sm font-medium text-text-secondary flex items-center gap-2 mb-2">
           <span>💭</span> How are you feeling? (optional)
         </label>
         <textarea
@@ -72,7 +72,7 @@ export default function InputForm({ onSubmit, loading }) {
           onChange={(e) => setMoodText(e.target.value)}
           placeholder="I've been feeling overwhelmed with exams..."
           rows={3}
-          className="w-full bg-dark-800/60 border border-white/10 rounded-xl px-4 py-3 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-accent-purple/50 transition-colors resize-none"
+          className="w-full bg-surface-200 border border-border rounded-xl px-4 py-3 text-sm text-text placeholder-text-muted focus:outline-none focus:border-primary/50 transition-colors resize-none"
         />
       </div>
 
