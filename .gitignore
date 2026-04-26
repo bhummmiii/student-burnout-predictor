@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.env
+venv/
+env/
+*.joblib
+*.pkl
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (keep structure)
+data/*.csv
+!data/.gitkeep
+
+# Models (keep structure)
+backend/models/*.joblib
+!backend/models/.gitkeep
